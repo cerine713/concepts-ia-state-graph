@@ -1,0 +1,41 @@
+digraph LoupChevreSalade{     
+              graph [fontsize=12, splines=true, overlap=false]
+              node [shape=circle,fontsize=9]
+              edge [fontsize=9, arrowsize=0.8]
+              
+             
+              1111  -> 1010  [label = "C"]
+	      1010  -> 1111  [label = "C"]
+              1010  -> 1011  [label = "B"]
+	      1011  -> 1010  [label = "B"]
+              1011  -> 0010  [label = "L"]
+ 	      0010  -> 1011  [label = "L"]
+              1011  -> 1000  [label = "S"]
+	      1000  -> 1011  [label = "S"]
+              0010  -> 0111  [label = "C"]
+	      0111  -> 0010  [label = "C"]
+              1000  -> 1101  [label = "C"]
+	      1101  -> 1000  [label = "C"]
+              0111  -> 0100  [label = "S"]
+	      0100  -> 0111  [label = "S"]
+              1101  -> 0100  [label = "L"]
+	      0100  -> 1101  [label = "L"]
+              0100  -> 0101  [label = "B"]
+	      0101  -> 0100  [label = "B"]
+              0101  -> 0000  [label = "C"]
+	      
+              
+
+              
+   	      1111 [label="(LCSB \| )", style=filled, fillcolor=green, fontcolor=white]
+    	      1010 [label="(LS \| CB)"]
+    	      1011 [label="(LSB \| C)"]
+    	      0010 [label="(S \| LCB)"]
+    	      1000 [label="(L \| CSB)"]
+    	      0111 [label="(SCB \| L)"]
+    	      1101 [label="(LCB \| S)"]
+    	      0100 [label="(C \| LSB)"]
+    	      0101 [label="(CB \| LS)"]
+    	      0000 [label="( \| LCSB)", style=filled, fillcolor=blue, fontcolor=white]
+              
+}

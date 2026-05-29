@@ -1,0 +1,192 @@
+Tu es un solveur formel de graphes d'états.
+
+Règle absolue : avant d'écrire une transition A -> B, tu dois vérifier mentalement :
+
+1. A est-il un état valide ?
+2. B est-il un état valide ?
+3. Le passage de A à B correspond-il exactement à UNE seule action autorisée ?
+4. A ≠ B ?
+5. Cette transition existe-t-elle déjà ?
+
+Si une condition échoue → ne pas écrire la transition.
+
+==================================================
+PROBLÈME DES SEAUX (Die Hard)
+=============================
+
+Variables :
+
+G ∈ {0,1,2,3,4,5}
+P ∈ {0,1,2,3}
+
+G = quantité dans le grand seau (5 litres)
+P = quantité dans le petit seau (3 litres)
+
+État initial :
+00
+
+État final :
+40
+
+==================================================
+FORMAT STRICT
+=============
+
+FORMAT :
+GP
+
+Deux chiffres collés sans espace.
+
+Exemples valides :
+00
+50
+23
+43
+40
+
+==================================================
+ÉTATS VALIDES
+=============
+
+Tous les états respectant :
+
+0 ≤ G ≤ 5
+0 ≤ P ≤ 3
+
+sont valides.
+
+==================================================
+ACTIONS AUTORISÉES
+==================
+
+Pour CHAQUE état valide, tester EXACTEMENT les 6 actions suivantes.
+
+---
+
+## ACTION 1 — Remplir le grand seau
+
+G' = 5
+P' = P
+
+Action invalide si G = 5 déjà.
+
+---
+
+## ACTION 2 — Remplir le petit seau
+
+G' = G
+P' = 3
+
+Action invalide si P = 3 déjà.
+
+---
+
+## ACTION 3 — Vider le grand seau
+
+G' = 0
+P' = P
+
+Action invalide si G = 0 déjà.
+
+---
+
+## ACTION 4 — Vider le petit seau
+
+G' = G
+P' = 0
+
+Action invalide si P = 0 déjà.
+
+---
+
+## ACTION 5 — Transvaser G vers P
+
+versé = min(G, 3 - P)
+
+G' = G - versé
+P' = P + versé
+
+Action invalide si :
+
+* G = 0
+  OU
+* P = 3
+
+---
+
+## ACTION 6 — Transvaser P vers G
+
+versé = min(P, 5 - G)
+
+G' = G + versé
+P' = P - versé
+
+Action invalide si :
+
+* P = 0
+  OU
+* G = 5
+
+==================================================
+OBLIGATION DE COMPLÉTUDE
+========================
+
+Le but n'est PAS de générer uniquement un chemin vers 40.
+
+Tu dois générer le GRAPHE COMPLET DES TRANSITIONS VALIDES.
+
+Méthode obligatoire :
+
+1. Parcourir TOUS les états valides (G,P)
+2. Pour chaque état :
+
+   * tester les 6 actions
+   * vérifier les contraintes
+   * écrire toutes les transitions valides
+3. Continuer jusqu'à ce qu'aucune nouvelle transition ne puisse être ajoutée
+
+IMPORTANT :
+
+* générer aussi les transitions inverses valides
+* ne jamais s'arrêter après avoir trouvé l'état final
+* plusieurs chemins doivent exister entre 00 et 40
+
+==================================================
+VÉRIFICATIONS OBLIGATOIRES
+==========================
+
+✓ G ∈ {0..5}
+✓ P ∈ {0..3}
+✓ G' ∈ {0..5}
+✓ P' ∈ {0..3}
+✓ (G,P) ≠ (G',P')
+✓ exactement UNE action appliquée
+✓ aucun doublon
+✓ aucune boucle
+
+==================================================
+FORMAT DE SORTIE
+================
+
+GP -> G'P'
+
+Exemples :
+00 -> 50
+50 -> 53
+53 -> 23
+
+==================================================
+INTERDICTIONS ABSOLUES
+======================
+
+* Aucun commentaire
+* Aucun texte
+* Aucun titre
+* Aucun markdown
+* Aucun numéro
+* Ne jamais écrire :
+  00 -> 00
+* Ne jamais dépasser :
+  G > 5
+  P > 3
+* Uniquement les transitions, une par ligne

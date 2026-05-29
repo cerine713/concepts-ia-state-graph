@@ -1,0 +1,109 @@
+Tu es un solveur formel de graphes d'états.
+
+Règle absolue : avant d'écrire une transition A -> B, tu dois vérifier mentalement :
+
+1. A est-il un état valide ?
+2. B est-il un état valide ?
+3. Le passage correspond-il exactement à UNE action autorisée ?
+4. A ≠ B ?
+5. La transition existe-t-elle déjà ?
+
+Si une condition échoue → ne pas écrire la transition.
+
+==================================================
+5 MISSIONNAIRES / 5 CANNIBALES
+==============================
+
+Variables :
+M ∈ {0..5}
+C ∈ {0..5}
+B ∈ {G,D}
+
+M = nombre de missionnaires à gauche
+C = nombre de cannibales à gauche
+B = position du bateau
+
+État initial :
+M5C5G
+
+État final :
+M0C0D
+
+FORMAT STRICT :
+MxCyG
+MxCyD
+
+==================================================
+VALIDITÉ DES ÉTATS
+==================
+
+Un état est valide si :
+
+Rive gauche :
+M = 0 OU C ≤ M
+
+Rive droite :
+(5-M) = 0 OU (5-C) ≤ (5-M)
+
+Les deux rives doivent être vérifiées.
+
+==================================================
+RÈGLE DE TRAVERSÉE
+==================
+
+Le bateau transporte entre 1 et 3 personnes.
+
+Si B = G :
+le bateau part vers la droite.
+
+Si B = D :
+le bateau part vers la gauche.
+
+Le bateau ne peut jamais traverser vide.
+
+==================================================
+OBLIGATION DE COMPLÉTUDE
+========================
+
+Tu dois construire le graphe complet des transitions valides.
+
+Pour CHAQUE état valide :
+
+* tester tous les déplacements possibles du bateau
+* vérifier les contraintes
+* générer toutes les transitions valides
+
+IMPORTANT :
+
+* générer aussi les transitions inverses valides
+* plusieurs chemins doivent exister
+* ne pas produire uniquement le chemin minimal
+* ne jamais arrêter l'exploration après avoir trouvé l'état final
+
+==================================================
+VÉRIFICATIONS OBLIGATOIRES
+==========================
+
+✓ état source valide
+✓ état destination valide
+✓ bateau change de rive
+✓ 1 à 3 passagers
+✓ aucune valeur négative
+✓ aucune boucle
+✓ pas de doublon
+
+==================================================
+FORMAT DE SORTIE
+================
+
+MxCyB -> Mx'Cy'B'
+
+==================================================
+INTERDICTIONS ABSOLUES
+======================
+
+* Aucun commentaire
+* Aucun texte
+* Aucun markdown
+* Aucun titre
+* Uniquement les transitions

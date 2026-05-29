@@ -1,0 +1,119 @@
+digraph MissionnairesCannibales {
+  rankdir=TB;
+  graph [fontname="Courier", splines=true, overlap=false];
+  node [fontname="Courier", fontsize=9];
+  edge [fontname="Courier", fontsize=8];
+
+
+
+  M5C5G -> M5C4D [label="0M1C"];
+  M5C5G -> M5C3D [label="0M2C"];
+  M5C5G -> M5C2D [label="0M3C"];
+  M5C5G -> M4C4D [label="1M1C"];
+  M5C4D -> M5C5G [label="0M1C"];
+  M5C4G -> M5C3D [label="0M1C"];
+  M5C4G -> M5C2D [label="0M2C"];
+  M5C4G -> M5C1D [label="0M3C"];
+  M5C4G -> M4C4D [label="1M0C"];
+  M5C4G -> M3C3D [label="2M1C"];
+  M5C3D -> M5C4G [label="0M1C"];
+  M5C3D -> M5C5G [label="0M2C"];
+  M5C3G -> M5C2D [label="0M1C"];
+  M5C3G -> M5C1D [label="0M2C"];
+  M5C3G -> M5C0D [label="0M3C"];
+  M5C3G -> M3C3D [label="2M0C"];
+  M5C2D -> M5C3G [label="0M1C"];
+  M5C2D -> M5C4G [label="0M2C"];
+  M5C2D -> M5C5G [label="0M3C"];
+  M5C2G -> M5C1D [label="0M1C"];
+  M5C2G -> M5C0D [label="0M2C"];
+  M5C2G -> M2C2D [label="3M0C"];
+  M5C1D -> M5C2G [label="0M1C"];
+  M5C1D -> M5C3G [label="0M2C"];
+  M5C1D -> M5C4G [label="0M3C"];
+  M5C1G -> M5C0D [label="0M1C"];
+  M5C0D -> M5C1G [label="0M1C"];
+  M5C0D -> M5C2G [label="0M2C"];
+  M5C0D -> M5C3G [label="0M3C"];
+  M4C4D -> M5C4G [label="1M0C"];
+  M4C4D -> M5C5G [label="1M1C"];
+  M4C4G -> M3C3D [label="1M1C"];
+  M3C3D -> M4C4G [label="1M1C"];
+  M3C3D -> M5C3G [label="2M0C"];
+  M3C3D -> M5C4G [label="2M1C"];
+  M3C3G -> M2C2D [label="1M1C"];
+  M3C3G -> M0C3D [label="3M0C"];
+  M2C2D -> M3C3G [label="1M1C"];
+  M2C2D -> M5C2G [label="3M0C"];
+  M2C2G -> M1C1D [label="1M1C"];
+  M2C2G -> M0C2D [label="2M0C"];
+  M2C2G -> M0C1D [label="2M1C"];
+  M1C1D -> M2C2G [label="1M1C"];
+  M1C1G -> M0C1D [label="1M0C"];
+  M1C1G -> M0C0D [label="1M1C"];
+  M0C5G -> M0C4D [label="0M1C"];
+  M0C5G -> M0C3D [label="0M2C"];
+  M0C5G -> M0C2D [label="0M3C"];
+  M0C4D -> M0C5G [label="0M1C"];
+  M0C4G -> M0C3D [label="0M1C"];
+  M0C4G -> M0C2D [label="0M2C"];
+  M0C4G -> M0C1D [label="0M3C"];
+  M0C3D -> M0C4G [label="0M1C"];
+  M0C3D -> M0C5G [label="0M2C"];
+  M0C3D -> M3C3G [label="3M0C"];
+  M0C3G -> M0C2D [label="0M1C"];
+  M0C3G -> M0C1D [label="0M2C"];
+  M0C3G -> M0C0D [label="0M3C"];
+  M0C2D -> M0C3G [label="0M1C"];
+  M0C2D -> M0C4G [label="0M2C"];
+  M0C2D -> M0C5G [label="0M3C"];
+  M0C2D -> M2C2G [label="2M0C"];
+  M0C2G -> M0C1D [label="0M1C"];
+  M0C2G -> M0C0D [label="0M2C"];
+  M0C1D -> M0C2G [label="0M1C"];
+  M0C1D -> M0C3G [label="0M2C"];
+  M0C1D -> M0C4G [label="0M3C"];
+  M0C1D -> M1C1G [label="1M0C"];
+  M0C1D -> M2C2G [label="2M1C"];
+  M0C1G -> M0C0D [label="0M1C"];
+  M0C0D -> M0C2G [label="0M2C"];
+  M0C0D -> M0C3G [label="0M3C"];
+  M0C0D -> M1C1G [label="1M1C"];
+
+
+  
+  M5C5G [label="INITIAL\nMG=5 CG=5\nMD=0 CD=0\nBarque:Gauche", style=filled, fillcolor=green, fontcolor=white];
+  M5C4D [label="MG=5 CG=4\nMD=0 CD=1\nBarque:Droite"];
+  M5C4G [label="MG=5 CG=4\nMD=0 CD=1\nBarque:Gauche"];
+  M5C3D [label="MG=5 CG=3\nMD=0 CD=2\nBarque:Droite"];
+  M5C3G [label="MG=5 CG=3\nMD=0 CD=2\nBarque:Gauche"];
+  M5C2D [label="MG=5 CG=2\nMD=0 CD=3\nBarque:Droite"];
+  M5C2G [label="MG=5 CG=2\nMD=0 CD=3\nBarque:Gauche"];
+  M5C1D [label="MG=5 CG=1\nMD=0 CD=4\nBarque:Droite"];
+  M5C1G [label="MG=5 CG=1\nMD=0 CD=4\nBarque:Gauche"];
+  M5C0D [label="MG=5 CG=0\nMD=0 CD=5\nBarque:Droite"];
+  
+  M4C4D [label="MG=4 CG=4\nMD=1 CD=1\nBarque:Droite"];
+  M4C4G [label="MG=4 CG=4\nMD=1 CD=1\nBarque:Gauche"];
+  M3C3D [label="MG=3 CG=3\nMD=2 CD=2\nBarque:Droite"];
+  M3C3G [label="MG=3 CG=3\nMD=2 CD=2\nBarque:Gauche"];
+  M2C2D [label="MG=2 CG=2\nMD=3 CD=3\nBarque:Droite"];
+  M2C2G [label="MG=2 CG=2\nMD=3 CD=3\nBarque:Gauche"];
+  M1C1D [label="MG=1 CG=1\nMD=4 CD=4\nBarque:Droite"];
+  M1C1G [label="MG=1 CG=1\nMD=4 CD=4\nBarque:Gauche"];
+  
+  M0C5G [label="MG=0 CG=5\nMD=5 CD=0\nBarque:Gauche"];
+  M0C4D [label="MG=0 CG=5\nMD=5 CD=0\nBarque:Droite"];
+  M0C4G [label="MG=0 CG=4\nMD=5 CD=1\nBarque:Gauche"];
+  M0C3D [label="MG=0 CG=3\nMD=5 CD=2\nBarque:Droite"];
+  M0C3G [label="MG=0 CG=3\nMD=5 CD=2\nBarque:Gauche"];
+  M0C2D [label="MG=0 CG=2\nMD=5 CD=3\nBarque:Droite"];
+  M0C2G [label="MG=0 CG=2\nMD=5 CD=3\nBarque:Gauche"];
+  M0C1D [label="MG=0 CG=1\nMD=5 CD=4\nBarque:Droite"];
+  M0C1G [label="MG=0 CG=1\nMD=5 CD=4\nBarque:Gauche"];
+  M0C0D [label="FINAL\nMG=0 CG=0\nMD=5 CD=5\nBarque:Droite", style=filled, fillcolor=blue, fontcolor=white];
+  
+}
+
+
+              

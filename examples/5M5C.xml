@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<instance format="Talos">
+
+<values>
+<valmatrix id="transitions">
+
+
+<data>5 5 1 5 4 0</data>
+<data>5 5 1 5 3 0</data>
+<data>5 5 1 5 2 0</data>
+<data>5 5 1 4 4 0</data>
+<data>5 4 0 5 5 1</data>
+<data>5 4 1 5 3 0</data>
+<data>5 4 1 5 2 0</data>
+<data>5 4 1 5 1 0</data>
+<data>5 4 1 4 4 0</data>
+<data>5 4 1 3 3 0</data>
+<data>5 3 0 5 4 1</data>
+<data>5 3 0 5 5 1</data>
+<data>5 3 1 5 2 0</data>
+<data>5 3 1 5 1 0</data>
+<data>5 3 1 5 0 0</data>
+<data>5 3 1 3 3 0</data>
+<data>5 2 0 5 3 1</data>
+<data>5 2 0 5 4 1</data>
+<data>5 2 0 5 5 1</data>
+<data>5 2 1 5 1 0</data>
+<data>5 2 1 5 0 0</data>
+<data>5 2 1 2 2 0</data>
+<data>5 1 0 5 2 1</data>
+<data>5 1 0 5 3 1</data>
+<data>5 1 0 5 4 1</data>
+<data>5 1 1 5 0 0</data>
+<data>5 0 0 5 1 1</data>
+<data>5 0 0 5 2 1</data>
+<data>5 0 0 5 3 1</data>
+<data>4 4 0 5 4 1</data>
+<data>4 4 0 5 5 1</data>
+<data>4 4 1 3 3 0</data>
+<data>3 3 0 4 4 1</data>
+<data>3 3 0 5 3 1</data>
+<data>3 3 0 5 4 1</data>
+<data>3 3 1 2 2 0</data>
+<data>3 3 1 0 3 0</data>
+<data>2 2 0 3 3 1</data>
+<data>2 2 0 5 2 1</data>
+<data>2 2 1 1 1 0</data>
+<data>2 2 1 0 2 0</data>
+<data>2 2 1 0 1 0</data>
+<data>1 1 0 2 2 1</data>
+<data>1 1 1 0 1 0</data>
+<data>1 1 1 0 0 0</data>
+<data>0 5 1 0 4 0</data>
+<data>0 5 1 0 3 0</data>
+<data>0 5 1 0 2 0</data>
+<data>0 4 0 0 5 1</data>
+<data>0 4 1 0 3 0</data>
+<data>0 4 1 0 2 0</data>
+<data>0 4 1 0 1 0</data>
+<data>0 3 0 0 4 1</data>
+<data>0 3 0 0 5 1</data>
+<data>0 3 0 3 3 1</data>
+<data>0 3 1 0 2 0</data>
+<data>0 3 1 0 1 0</data>
+<data>0 3 1 0 0 0</data>
+<data>0 2 0 0 3 1</data>
+<data>0 2 0 0 4 1</data>
+<data>0 2 0 0 5 1</data>
+<data>0 2 0 2 2 1</data>
+<data>0 2 1 0 1 0</data>
+<data>0 2 1 0 0 0</data>
+<data>0 1 0 0 2 1</data>
+<data>0 1 0 0 3 1</data>
+<data>0 1 0 0 4 1</data>
+<data>0 1 0 1 1 1</data>
+<data>0 1 0 2 2 1</data>
+<data>0 1 1 0 0 0</data>
+<data>0 0 0 0 2 1</data>
+<data>0 0 0 0 3 1</data>
+<data>0 0 0 1 1 1</data>
+</valmatrix>
+</values>
+<variables>
+<var id="iM">5</var>
+<var id="iC">5</var>
+<var id="iB">1</var>
+<var id="fM">0</var>
+<var id="fC">0</var>
+<var id="fB">0</var>
+<var id="M" type="int extensional">0 1 2 3 4 5</var>
+<var id="C" type="int extensional">0 1 2 3 4 5</var>
+<var id="B" type="int extensional">0 1</var>
+</variables>
+<variables>
+<vararray id="state">M C B</vararray>
+<vararray id="initial">iM iC iB</vararray>
+<vararray id="final">fM fC fB</vararray>
+</variables>
+</instance>

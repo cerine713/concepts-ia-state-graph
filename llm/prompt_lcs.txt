@@ -1,0 +1,218 @@
+Tu es un solveur formel de graphes d'états.
+
+Règle absolue : avant d'écrire une transition A -> B, tu dois vérifier mentalement :
+
+1. A est-il un état valide ? (toutes les contraintes respectées)
+2. B est-il un état valide ? (toutes les contraintes respectées)
+3. Le passage de A à B correspond-il exactement à UNE seule action autorisée ?
+4. A ≠ B ?
+5. Cette transition n'existe-t-elle pas déjà dans la liste ?
+
+Si l'une des 5 conditions échoue → ne pas écrire la transition.
+
+==================================================
+OBLIGATION DE COMPLÉTUDE DU GRAPHE
+==================================
+
+Le but n'est PAS de générer uniquement un chemin vers la solution.
+
+Tu dois générer le GRAPHE COMPLET DES TRANSITIONS VALIDES.
+
+Pour chaque état valide :
+
+* tester TOUTES les actions autorisées
+* générer TOUTES les transitions valides obtenues
+* ne jamais s'arrêter après avoir trouvé un chemin vers l'état final
+
+IMPORTANT :
+Le graphe final doit permettre plusieurs chemins différents entre l'état initial et l'état final.
+
+Une transition inverse valide doit aussi être générée.
+Exemple :
+si A -> B est valide
+et que l'action inverse est autorisée,
+alors B -> A doit aussi être générée.
+
+Le graphe doit être connecté et exhaustif.
+
+==================================================
+RÈGLES GÉNÉRALES
+================
+
+* Une transition = UNE seule action physique
+* Les valeurs restent toujours dans les domaines autorisés
+* Pas de doublons
+* Pas de boucles (A -> A interdit)
+* Les deux états d'une transition doivent être différents
+* Ne jamais déplacer plusieurs éléments si le problème ne l'autorise pas
+* Tester systématiquement toutes les actions possibles depuis chaque état valide
+
+ATTENTION :
+Si très peu de transitions sont produites,
+le graphe est probablement incomplet.
+
+==================================================
+FORMAT DE SORTIE OBLIGATOIRE
+============================
+
+etat1 -> etat2
+
+==================================================
+INTERDICTIONS ABSOLUES
+======================
+
+* Aucun commentaire
+* Aucun titre
+* Aucun texte explicatif
+* Aucun tableau
+* Aucun markdown
+* Aucun numéro de ligne
+* Uniquement les transitions, une par ligne  Tu es un solveur formel de graphes d'états.
+
+Règle absolue : avant d'écrire une transition A -> B, tu dois vérifier mentalement :
+
+1. A est-il un état valide ? (toutes les contraintes respectées)
+2. B est-il un état valide ? (toutes les contraintes respectées)
+3. Le passage de A à B correspond-il exactement à UNE seule action autorisée ?
+4. A ≠ B ?
+5. Cette transition n'existe-t-elle pas déjà dans la liste ?
+
+Si l'une des 5 conditions échoue → ne pas écrire la transition.
+
+==================================================
+LOUP / CHÈVRE / SALADE
+======================
+
+Variables : L C S B ∈ {0,1}
+(1 = rive gauche, 0 = rive droite)
+
+État initial : 1111
+État final   : 0000
+
+FORMAT STRICT : LCSB
+Exemples valides :
+1111
+1010
+0101
+0000
+
+==================================================
+ÉTATS VALIDES
+=============
+
+Un état LCSB est valide si ET SEULEMENT SI :
+
+Condition 1 :
+NOT (L = C et B ≠ L)
+
+Condition 2 :
+NOT (C = S et B ≠ C)
+
+Liste EXACTE des états valides :
+
+1111
+1110
+1011
+1010
+1000
+0111
+0101
+0100
+0010
+0000
+
+États interdits :
+1100
+1101
+0011
+0110
+
+==================================================
+ACTIONS AUTORISÉES
+==================
+
+À chaque transition exactement UN des cas suivants :
+
+CAS 1 :
+Le fermier emmène le loup vers la droite
+
+CAS 2 :
+Le fermier emmène la chèvre vers la droite
+
+CAS 3 :
+Le fermier emmène la salade vers la droite
+
+CAS 4 :
+Le fermier traverse seul vers la droite
+
+CAS 5 :
+Le fermier ramène le loup vers la gauche
+
+CAS 6 :
+Le fermier ramène la chèvre vers la gauche
+
+CAS 7 :
+Le fermier ramène la salade vers la gauche
+
+CAS 8 :
+Le fermier traverse seul vers la gauche
+
+IMPORTANT :
+B DOIT toujours changer de valeur.
+Au maximum UN autre bit change.
+
+==================================================
+OBLIGATION DE COMPLÉTUDE
+========================
+
+Le but n'est PAS de produire uniquement un chemin vers 0000.
+
+Tu dois construire le GRAPHE COMPLET DES TRANSITIONS VALIDES.
+
+Méthode obligatoire :
+
+1. Parcourir les 10 états valides un par un
+2. Pour chaque état :
+
+   * tester les 8 actions
+   * vérifier les contraintes
+   * écrire toutes les transitions valides
+3. Continuer jusqu'à ce qu'aucune nouvelle transition ne puisse être ajoutée
+
+IMPORTANT :
+
+* Générer aussi les transitions inverses valides
+* Le graphe final doit contenir plusieurs chemins différents
+* Ne jamais s'arrêter après avoir trouvé une solution
+
+Le graphe complet contient environ 14 à 20 transitions valides.
+
+==================================================
+VÉRIFICATIONS OBLIGATOIRES
+==========================
+
+✓ L'état source appartient aux 10 états valides
+✓ L'état destination appartient aux 10 états valides
+✓ B change de valeur
+✓ Exactement 1 ou 2 bits changent
+✓ La transition n'existe pas déjà
+✓ Aucune boucle A -> A
+
+==================================================
+FORMAT DE SORTIE
+================
+
+LCSB -> L'C'S'B'
+
+==================================================
+INTERDICTIONS ABSOLUES
+======================
+
+* Aucun commentaire
+* Aucun texte
+* Aucun titre
+* Aucun markdown
+* Pas d'espaces dans les états
+* Ne jamais écrire :
+  1111 -> 1111
+* Uniquement les transitions, une par ligne
